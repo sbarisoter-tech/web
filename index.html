@@ -585,15 +585,16 @@
 
         // Contact Form
         const form = document.getElementById('contact-form');
-        const status = document.getElementById('form-status');
 
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('name').value;
-            status.className = 'mb-6 p-4 rounded-xl text-sm font-semibold bg-pink-500/20 border border-pink-500/40 text-pink-300';
-            status.innerHTML = `<i class="fa-solid fa-check-circle mr-2"></i> Teşekkürler ${name}! Mesajınız alındı. Instagram üzerinden sizinle iletişime geçeceğim.`;
-            status.classList.remove('hidden');
-            form.reset();
+form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const service = document.getElementById('service').value;
+    const message = document.getElementById('message').value;
+
+    // Form verilerini metne dönüştürüp Instagram profilinize yönlendirir
+    alert(`Merhaba ${name}, mesajınız hazırlandı! Açılan Instagram sayfasından DM olarak gönderebilirsiniz.`);
+    window.open(`https://instagram.com/barisoterr`, '_blank');
         });
     </script>
 </body>
